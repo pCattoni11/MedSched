@@ -2,7 +2,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 import uuid
-from ..enums import Perfil
+from ..enum import Perfil
 
 @dataclass
 class Usuario:
@@ -48,7 +48,7 @@ class Paciente(Usuario):
     def novo(nome: str, email: str, telefone: Optional[str] = None) -> "Paciente":
         return Paciente(
             _id=str(uuid.uuid4()),
-            _nome=nome,
+            _nome=(nome or "").strip(),
             _email=email.lower().strip(),
             _perfil=Perfil.PACIENTE,
             _telefone=(telefone or "").strip() or None,
@@ -61,7 +61,7 @@ class Medico(Usuario):
     def novo(nome: str, email: str, especialidade: Optional[str] = None, telefone: Optional[str] = None) -> "Medico":
         return Medico(
             _id=str(uuid.uuid4()),
-            _nome=nome,
+            _nome=(nome or "").strip(),
             _email=email.lower().strip(),
             _perfil=Perfil.MEDICO,
             _telefone=(telefone or "").strip() or None,
@@ -74,7 +74,7 @@ class Administrador(Usuario):
     def novo(nome: str, email: str, telefone: Optional[str] = None) -> "Administrador":
         return Administrador(
             _id=str(uuid.uuid4()),
-            _nome=nome,
+            _nome=(nome or "").strip(),
             _email=email.lower().strip(),
             _perfil=Perfil.ADMIN,
             _telefone=(telefone or "").strip() or None,

@@ -1,7 +1,7 @@
 """
 Pure domain package for the Medical Scheduling system.
 """
-from .enums import Perfil, StatusConsulta
+from .enum import Perfil, StatusConsulta
 from .exceptions import (
     DomainError, AuthorizationError, ValidationError, SchedulingError
 )

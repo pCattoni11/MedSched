@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 
 from ..entities import Agenda, Consulta, Medico, Paciente, SlotAgenda
-from ..enums import StatusConsulta
+from ..enum import StatusConsulta
 from ..exceptions import SchedulingError, ValidationError
 
 @dataclass
